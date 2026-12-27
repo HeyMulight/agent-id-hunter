@@ -6,6 +6,12 @@
 
 > 社区项目，非 Binance、SPACE ID、BNB Chain、Four.meme 官方产品。活动未官宣时，不预测资格或奖励。
 
+![Agent ID Hunter · Source tracking / eligibility](.github/overview.svg)
+
+**从这里读起**　打开活动样例，找原始链接和截止时间，再看规则是否明确要求持有 .ai。把缺少依据的条件留在待核对清单。
+
+[活动样例](examples/activity.example.json) · [检查示例](examples/mint-plan.example.json)
+
 ## 现在能做什么
 
 - **官方线索扫描**：读取白名单网站的公开页面，发现新增的 Agent ID/Agentic Wallet 相关链接，保存本地结果，标记抓取失败。
@@ -20,7 +26,7 @@
 在支持 Agent Skills 的工具中安装：
 
 ```bash
-npx skills add 0xMulight/agent-id-hunter
+npx skills add HeyMulight/agent-id-hunter
 ```
 
 让 AI 读取 SKILL.md，然后说：
@@ -96,7 +102,7 @@ python scripts/checklist.py --activity examples/activity.example.json --profile 
 
 ## GitHub 定时监控（已在此仓库启用）
 
-本仓库已启用 Actions，每 6 小时从白名单公开网页获取 Agent ID 相关候选链接；发现新直接线索时自动尝试建立待核验 Issue。可前往 [Actions](https://github.com/0xMulight/agent-id-hunter/actions/workflows/scout.yml) 查看运行日志或手动运行。
+本仓库已启用 Actions，每 6 小时从白名单公开网页获取 Agent ID 相关候选链接；发现新直接线索时自动尝试建立待核验 Issue。可前往 [Actions](https://github.com/HeyMulight/agent-id-hunter/actions/workflows/scout.yml) 查看运行日志或手动运行。
 
 已完成首次扫描基线；用 Actions cache 保存本次状态。首次基线不把既有历史链接当新活动提醒。**定时任务只抓公开网页，不搜索 X/币安 App 内全部活动，不会连接钱包，不会自动交易，也不是秒级监控。** Issue 是仓库记录，是否收到通知取决于你的 GitHub 通知设置。
 
@@ -107,4 +113,4 @@ python scripts/checklist.py --activity examples/activity.example.json --profile 
 
 代码使用 Python 3.10+ 标准库。执行 `python -m unittest discover -s tests -v` 可运行测试。
 
-作者：[@0xMulight](https://github.com/0xMulight) · MIT
+作者：[@HeyMulight](https://github.com/HeyMulight) · MIT
